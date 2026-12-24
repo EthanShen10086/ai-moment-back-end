@@ -37,7 +37,7 @@ const verifyUser = async (ctx, next) => {
 	const { error } = schema.validate(params, { abortEarly: false });
 	if (error) {
 		const errorMessage = error.details[0].message;
-		ctx.status = 500;
+		ctx.status = 400;
 		ctx.body = {
 			code: ErrorCodeMap.ERROR_PARAMS_ILLEGAL[0],
 			msg: errorMessage,
@@ -68,7 +68,7 @@ const verifyPageList = async (ctx, next) => {
 	const { error } = listSchema.validate(params, { abortEarly: false });
 	if (error) {
 		const errorMessage = error.details[0].message;
-		ctx.status = 500;
+		ctx.status = 400;
 		ctx.body = {
 			code: ErrorCodeMap.ERROR_PARAMS_ILLEGAL[0],
 			msg: errorMessage,
@@ -91,7 +91,7 @@ const verifyId = async (ctx, next) => {
 	const { error } = schema.validate(params, { abortEarly: false });
 	if (error) {
 		const errorMessage = error.details[0].message;
-		ctx.status = 500;
+		ctx.status = 400;
 		ctx.body = {
 			code: ErrorCodeMap.ERROR_PARAMS_ILLEGAL[0],
 			msg: errorMessage,
@@ -112,7 +112,7 @@ const verifyQueryId = async (ctx, next) => {
 	const { error } = schema.validate(query, { abortEarly: false });
 	if (error) {
 		const errorMessage = error.details[0].message;
-		ctx.status = 500;
+		ctx.status = 400;
 		ctx.body = {
 			code: ErrorCodeMap.ERROR_PARAMS_ILLEGAL[0],
 			msg: errorMessage,
@@ -124,7 +124,7 @@ const verifyQueryId = async (ctx, next) => {
 };
 
 const verifyList = async (ctx, next) => {
-	const { idList } = this.ctx.request.body;
+	const { idList } = ctx.request.body;
 
 	const schema = Joi.object({
 		idList: Joi.array()
@@ -141,7 +141,7 @@ const verifyList = async (ctx, next) => {
 	const { error } = schema.validate({ idList }, { abortEarly: false });
 	if (error) {
 		const errorMessage = error.details[0].message;
-		ctx.status = 500;
+		ctx.status = 400;
 		ctx.body = {
 			code: ErrorCodeMap.ERROR_PARAMS_ILLEGAL[0],
 			msg: errorMessage,

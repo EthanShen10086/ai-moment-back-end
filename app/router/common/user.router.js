@@ -1,6 +1,9 @@
 const Router = require('@koa/router');
 const UserController = require('../../controller/common/user.controller');
-const { cryptoPassword } = require('../../middleware/auth.middleware');
+const {
+	cryptoPassword,
+	verifyAuth,
+} = require('../../middleware/auth.middleware');
 const {
 	verifyId,
 	verifyQueryId,
@@ -17,23 +20,29 @@ userRouter.post('/add', verifyUser, cryptoPassword, async (ctx) => {
 	const controller = new UserController(ctx);
 	await controller.add();
 });
-userRouter.post('/list', verifyPageList, async (ctx) => {
+userRouter.post('/list', verifyAuth, verifyPageList, async (ctx) => {
 	const controller = new UserController(ctx);
 	await controller.list();
 });
-userRouter.get('/findById', verifyQueryId, async (ctx) => {
+userRouter.get('/findById', verifyAuth, verifyQueryId, async (ctx) => {
 	const controller = new UserController(ctx);
 	await controller.findById();
 });
-userRouter.post('/update', verifyUser, cryptoPassword, async (ctx) => {
-	const controller = new UserController(ctx);
-	await controller.update();
-});
-userRouter.post('/delete', verifyId, async (ctx) => {
+userRouter.post(
+	'/update',
+	verifyAuth,
+	verifyUser,
+	cryptoPassword,
+	async (ctx) => {
+		const controller = new UserController(ctx);
+		await controller.update();
+	},
+);
+userRouter.post('/delete', verifyAuth, verifyId, async (ctx) => {
 	const controller = new UserController(ctx);
 	await controller.delete();
 });
-userRouter.post('/batchDelete', verifyList, async (ctx) => {
+userRouter.post('/batchDelete', verifyAuth, verifyList, async (ctx) => {
 	const controller = new UserController(ctx);
 	await controller.batchDelete();
 });

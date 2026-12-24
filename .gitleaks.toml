@@ -1,0 +1,16 @@
+title = "ai-moment-back-end gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore documented placeholders and generated files"
+paths = [
+  '''pnpm-lock\.yaml''',
+  '''\.env\.example''',
+]
+regexes = [
+  '''your_mysql_user''',
+  '''your_mysql_password''',
+  '''replace_with_long_random_string''',
+]
