@@ -29,7 +29,7 @@
 		"@babel/plugin-proposal-decorators": "^7.25.9",
 		"@babel/preset-env": "^7.29.20",
 		"@babel/preset-typescript": "^7.26.0",
-		"@commitlint/cli": "^19.8.1",
+		"@commitlint/cli": "^21.3.0",
 		"@commitlint/config-conventional": "^19.8.1",
 		"@typescript-eslint/eslint-plugin": "^8.77.0",
 		"@typescript-eslint/parser": "^8.77.0",
