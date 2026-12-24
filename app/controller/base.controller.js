@@ -109,6 +109,7 @@ class BaseController {
 		Logger.error(error, ConstError);
 		const [code, msg] = ConstError;
 		this.error({ code: `${code}`, msg: `${msg}` });
+		this.ctx.status = 500;
 	}
 
 	// 异常处理日志打印及返回结果统一封装,适用于rest接口
@@ -116,7 +117,7 @@ class BaseController {
 		if (error instanceof BusinessError) {
 			throw error;
 		} else {
-			ConstError[1] = error.message || ConstError[1];
+			Logger.error(error, ConstError);
 			throw new BusinessError(ConstError);
 		}
 	}

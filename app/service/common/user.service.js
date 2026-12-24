@@ -4,6 +4,7 @@ const BaseService = require('../base.service');
 const { BusinessError } = require('../../common/exception/AppError');
 const ErrorCodeMap = require('../../common/constant/errorCode');
 const { snowFlakeGenerator, filterSensitiveFields } = require('../../utils');
+const Logger = require('../../utils/Logger');
 
 // service 执行sql语句
 class UserService extends BaseService {
@@ -42,7 +43,7 @@ class UserService extends BaseService {
 			// 返回成功信息
 			return res[0];
 		} catch (e) {
-			console.error(e);
+			Logger.error(e);
 			throw new BusinessError(ErrorCodeMap.ERROR_SQL_ERROR);
 		}
 	}
@@ -57,7 +58,7 @@ class UserService extends BaseService {
 			// userName是唯一的 所以直接用res[0] 多个结果需要map
 			return res.length > 0 ? res[0] : res;
 		} catch (e) {
-			console.error(e);
+			Logger.error(e);
 			throw new BusinessError(ErrorCodeMap.ERROR_SQL_ERROR);
 		}
 	}
@@ -71,7 +72,7 @@ class UserService extends BaseService {
 			// id是唯一的 所以直接用res[0] 多个结果需要map
 			return filterSensitiveFields(res[0]);
 		} catch (e) {
-			console.error(e);
+			Logger.error(e);
 			throw new BusinessError(ErrorCodeMap.ERROR_SQL_ERROR);
 		}
 	}
@@ -168,7 +169,7 @@ class UserService extends BaseService {
 				total: Number(total),
 			};
 		} catch (e) {
-			console.error(e);
+			Logger.error(e);
 			throw new BusinessError(ErrorCodeMap.ERROR_SQL_ERROR);
 		}
 	}
@@ -203,7 +204,7 @@ class UserService extends BaseService {
 			const res = await connection.execute(sql, queryParamsList);
 			return res[0];
 		} catch (e) {
-			console.error(e);
+			Logger.error(e);
 			throw new BusinessError(ErrorCodeMap.ERROR_SQL_ERROR);
 		}
 	}
@@ -213,7 +214,7 @@ class UserService extends BaseService {
 			const res = await connection.execute(sql, [id]);
 			return res[0];
 		} catch (e) {
-			console.error(e);
+			Logger.error(e);
 			throw new BusinessError(ErrorCodeMap.ERROR_SQL_ERROR);
 		}
 	}
@@ -225,7 +226,7 @@ class UserService extends BaseService {
 			const res = await connection.execute(sql, idList);
 			return res[0];
 		} catch (e) {
-			console.error(e);
+			Logger.error(e);
 			throw new BusinessError(ErrorCodeMap.ERROR_SQL_ERROR);
 		}
 	}

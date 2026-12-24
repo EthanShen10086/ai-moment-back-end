@@ -21,12 +21,43 @@ const {
 } = defaultConfig.static;
 const { host, port, commonAPI } = defaultConfig.app;
 
+const allowedImageTypes = new Set([
+	'image/jpeg',
+	'image/png',
+	'image/gif',
+	'image/webp',
+]);
+
+function ensureDir(dirPath) {
+	if (!fs.existsSync(dirPath)) {
+		fs.mkdirSync(dirPath, { recursive: true });
+	}
+}
+
+ensureDir(businessUploadFile);
+ensureDir(businessUploadImg);
+ensureDir(outputFile);
+
+const uploadLimits = {
+	fileSize: 10 * 1024 * 1024,
+	files: 10,
+};
+
 const fileUpload = Multer({
 	dest: businessUploadFile,
+	limits: uploadLimits,
 });
 const fileHandler = fileUpload.array('file', 10);
 const imgUpload = Multer({
 	dest: businessUploadImg,
+	limits: uploadLimits,
+	fileFilter: (req, file, cb) => {
+		if (!allowedImageTypes.has(file.mimetype)) {
+			cb(new Error('unsupported file type'));
+			return;
+		}
+		cb(null, true);
+	},
 });
 // TODO: UI组件默认用file 这里之后需要修改成image
 const imgHandler = imgUpload.array('file', 9);

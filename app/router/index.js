@@ -7,6 +7,9 @@ const ErrorCodeMap = require('../common/constant/errorCode');
 
 // 递归获取子文件夹中的 .router.js 文件：
 function getRouterFileList(dir, fileList = []) {
+	if (!fs.existsSync(dir)) {
+		return fileList;
+	}
 	const files = fs.readdirSync(dir);
 	files.forEach((file) => {
 		const filePath = path.join(dir, file);

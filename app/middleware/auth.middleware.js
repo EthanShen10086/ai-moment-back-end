@@ -40,7 +40,7 @@ const verifyLoginParams = async (ctx, next) => {
 	const { error } = schema.validate(params, { abortEarly: false });
 	if (error) {
 		const errorMessage = error.details[0].message;
-		ctx.status = 500;
+		ctx.status = 400;
 		ctx.body = {
 			code: ErrorCodeMap.ERROR_PARAMS_ILLEGAL[0],
 			msg: errorMessage,

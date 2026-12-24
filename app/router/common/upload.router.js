@@ -16,9 +16,7 @@ uploadRouter.post(
 		await controller.batchAdd();
 	},
 );
-// 获取上传的静态文件
-// uploadRouter.get('/:id', verifyAuth, async (ctx) => {
-uploadRouter.get('/:id', async (ctx) => {
+uploadRouter.get('/:id', verifyAuth, async (ctx) => {
 	const controller = new UploadController(ctx);
 	await controller.getFileById();
 });

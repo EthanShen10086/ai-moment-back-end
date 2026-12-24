@@ -4,6 +4,7 @@ const Upload = require('../../model/upload');
 const connection = require('../../plugin/db');
 const BaseService = require('../base.service');
 const { snowFlakeGenerator } = require('../../utils');
+const Logger = require('../../utils/Logger');
 class UploadService extends BaseService {
 	constructor() {
 		super(Upload);
@@ -33,7 +34,7 @@ class UploadService extends BaseService {
 			const res = await connection.execute(sql, [id, ...queryParamList]);
 			return res[0];
 		} catch (e) {
-			console.error(e);
+			Logger.error(e);
 			throw new BusinessError(ErrorCodeMap.ERROR_SQL_ERROR);
 		}
 	}
@@ -68,7 +69,7 @@ class UploadService extends BaseService {
 			const [res] = await connection.execute(sql, values);
 			return res;
 		} catch (error) {
-			console.error(error);
+			Logger.error(error);
 			throw new BusinessError(ErrorCodeMap.ERROR_SQL_ERROR);
 		}
 	}
@@ -81,7 +82,7 @@ class UploadService extends BaseService {
 			const [res] = await connection.execute(sql, [userId]);
 			return res[0];
 		} catch (e) {
-			console.error(e);
+			Logger.error(e);
 			throw new BusinessError(ErrorCodeMap.ERROR_SQL_ERROR);
 		}
 	}
@@ -95,7 +96,7 @@ class UploadService extends BaseService {
 			const [res] = await connection.execute(sql, [imgId]);
 			return res[0];
 		} catch (e) {
-			console.error(e);
+			Logger.error(e);
 			throw new BusinessError(ErrorCodeMap.ERROR_SQL_ERROR);
 		}
 	}
